@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Special Surprise for My Love 🎀</title>
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;600&family=Pacifico&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-pink: #ffb7c5;
+            --soft-purple: #e6e6fa;
+            --deep-rose: #ff4d6d;
+            --glass: rgba(255, 255, 255, 0.7);
+            --shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.15);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            font-family: 'Quicksand', sans-serif;
+            background: linear-gradient(-45deg, #ffdee9, #b5fffc, #ffdee9, #e6e6fa);
+            background-size: 400% 400%;
+            animation: gradientBG 15s ease infinite;
+            height: 100vh;
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: #444;
+        }
+
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* Container & Page Logic */
+        #app {
+            width: 90%;
+            max-width: 500px;
+            height: 80vh;
+            position: relative;
+        }
+
+        .page {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            display: none;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            background: var(--glass);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            border-radius: 30px;
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            box-shadow: var(--shadow);
+            padding: 2rem;
+            animation: fadeIn 0.8s ease-out forwards;
+        }
+
+        .page.active {
+            display: flex;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: scale(0.9) translateY(20px); }
+            to { opacity: 1; transform: scale(1) translateY(0); }
+        }
+
+        /* Gift Box Styles */
+        .gift-container {
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+
+        .gift-container:hover {
+            transform: scale(1.05);
+        }
+
+        .gift-box {
+            font-size: 100px;
+            animation: wiggle 2s infinite;
+        }
+
+        @keyframes wiggle {
+            0%, 100% { transform: rotate(0); }
+            25% { transform: rotate(-5deg); }
+            75% { transform: rotate(5deg); }
+        }
+
+        /* Typography & Content */
+        h1 {
+            font-family: 'Pacifico', cursive;
+            color: var(--deep-rose);
+            margin-bottom: 1rem;
+            font-size: 1.8rem;
+        }
+
+        p {
+            font-size: 1.1rem;
+            line-height: 1.6;
+            margin-bottom: 1.5rem;
+        }
+
+        .bubu-img {
+            width: 180px;
+            height: 180px;
+            border-radius: 20px;
+            margin-bottom: 1.5rem;
+            object-fit: cover;
+        }
+
+        /* Buttons */
+        .btn {
+            background: var(--deep-rose);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 50px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(255, 77, 109, 0.3);
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(255, 77, 109, 0.4);
+            background: #ff1a4a;
+        }
+
+        /* Gallery */
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+            width: 100%;
+            margin-bottom: 1.5rem;
+        }
+
+        .photo-placeholder {
+            width: 100%;
+            aspect-ratio: 1;
+            background: #ffe4e1;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.8rem;
+            color: #888;
+            border: 2px dashed #ffb7c5;
+        }
+
+        /* Love Letter Scroll */
+        .letter-box {
+            max-height: 250px;
+            overflow-y: auto;
+            padding: 1rem;
+            background: rgba(255, 255, 255, 0.5);
+            border-radius: 15px;
+            text-align: left;
+            margin-bottom: 1rem;
+            font-style: italic;
+        }
+
+        /* Particles */
+        #particles-js {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            z-index: -1;
+        }
+
+        /* Floating Hearts Animation */
+        .heart {
+            position: fixed;
+            font-size: 20px;
+            color: var(--deep-rose);
+            pointer-events: none;
+            animation: float 4s linear infinite;
+            z-index: 100;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(100vh) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(-10vh) rotate(360deg); opacity: 0; }
+        }
+
+        /* Mobile Adjustments */
+        @media (max-width: 400px) {
+            h1 { font-size: 1.5rem; }
+            .bubu-img { width: 140px; height: 140px; }
+            #app { width: 95%; }
+        }
+    </style>
+</head>
+<body>
+    <audio id="bgMusic" src="1.mp3" loop></audio>
+
+    <div id="particles-js"></div>
+
+    <div id="app">
+        <section class="page active" id="page-0">
+            <div class="gift-container" onclick="nextPage()">
+                <div class="gift-box">🎁</div>
+                <p style="margin-top: 10px; font-weight: 600;">Tap to open your surprise papu!</p>
+            </div>
+        </section>
+
+        <section class="page" id="page-1">
+            <img src="1.jpeg" class="bubu-img" alt="Bubu Dudu">
+            <h1>Hello Cutiyaa🎀</h1>
+            <p>I built this little space just for you to celebrate the start of something beautiful.</p>
+            <button class="btn" onclick="nextPage()">Let's go! ✨</button>
+        </section>
+
+        <section class="page" id="page-2">
+            <img src="e.jpeg" class="bubu-img" alt="Bubu Dudu Love">
+            <h1>You Made My Year 💖</h1>
+            <p>Ee varsha alla prathi ondh varsha nu prathi ondh second kuda thumba ne jeevsidini kanda , ninna jothe kaliyo prathi ondh kshana nu thumba ne precious kanda 🫂🫀 </p>
+            <button class="btn" onclick="nextPage()">Keep going ❤️</button>
+        </section>
+
+        <section class="page" id="page-3">
+            <h1>Our Sweet Moments 📸</h1>
+            <div class="gallery">
+                <div class="photo-placeholder"><img src="b.jpeg" class="bubu-img" alt="Bubu Dudu Love">
+</div>
+                <div class="photo-placeholder"><img src="a.jpeg" class="bubu-img" alt="Bubu Dudu Love">
+</div>
+                <div class="photo-placeholder"><img src="d.jpeg" class="bubu-img" alt="Bubu Dudu Love">
+</div>
+                <div class="photo-placeholder"><img src="c.jpeg" class="bubu-img" alt="Bubu Dudu Love">
+</div>
+            </div>
+            <p>Varsha change agbahduhu adre nam preethi yavathu change agilla agodhu ella kandamma🌍✨ You are my EVERYTHING and EVERYONE kandamma</p>
+            <button class="btn" onclick="nextPage()">Next Slide 🌸</button>
+        </section>
+
+        <section class="page" id="page-4">
+            <img src="2.jpeg" class="bubu-img" alt="Bubu Dudu Hug">
+            <h1>My Favorite Person 🧸</h1>
+            <p>I Love You sooooooo soooooooooo soooooooooo soooooo sooooo sooooooooo soooooooooo muchhhhhhh kandamma 🫂💎🫀🌍✨</p>
+            <button class="btn" onclick="nextPage()">Click for a Letter 💌</button>
+        </section>
+
+        <section class="page" id="page-5">
+            <h1>A Little Letter 📝</h1>
+            <div class="letter-box">
+                <p>To my Papu Kandamma,</p>
+                <p>As we wrap up this year, I wanted to tell you that you are my cutest "cutieeepie" in life. You've debugged my bad days and optimized my happiness levels to 100%.</p>
+                <p>Infinty astu Sorrryyyyyy Sorrrryyyyy Kandamma Ee varsha naninda ninige yene bejar agidru shamisbidu papu kandamma </p>
+                <p>Ee varsha da ondh unforgattable memory andre SIMITHA 🥺💎 Aa ondh word na ast serious agi thagondu est yalla build madidiya ala hatsssssssss offffff papu kandamma🫡🫡🫡</p>
+		<p>I am sooooooo soooo prooudddd of you thumba ne chikku word kandamma adakku meeri ninu thumba ne pro agi build madidiya kandamma </p>
+		<p>Ee varsha dalli nanu yestondh vishya dalli support madilla sorryyyyyyyyyyyy for that kandamma now i will promise kandamma without any hesitation , with any type of mood  I will always do the work and I will always support you in everything papu kandamma </p>
+		<p> Thank you soooooo sooooooooo soooooooo muchh devre 🙏🙏 nan kandamma antha ganda na kottidakke thank you sooo m uchh devree nim ashrivada sada nam mele erli devre🙏🙏</p>
+		<p> -BY nin padapahi Papu Kandamma			
+KANDAMMA
+
+</p>
+            </div>
+            <button class="btn" onclick="nextPage()">The Big Wish 🎆</button>
+        </section>
+
+        <section class="page" id="page-6">
+            <img src="3.jpeg" class="bubu-img" alt="Bubu Dudu Celebration">
+            <h1>My New Year Wish ✨</h1>
+            <p>New Year Wish antha helalla its our goal to become Multi Trillioner</p>
+            <p>Sanna dondu mane beku MYSORE PALACE saku chikka dondu achieve madbeku MULTI TRILLIONER adre saku 🫂🫀</p>
+            <button class="btn" onclick="nextPage()">Ready for 2026? 💕</button>
+        </section>
+
+        <section class="page" id="page-7">
+            <h1 style="font-size: 2.5rem;">Happy New Year My Papu! 🎆</h1>
+            <img src="4.jpeg" class="bubu-img" style="width: 220px; height: 220px;">
+            <p></p>
+            <button class="btn" onclick="location.reload()">I Love You sooo muchh kanda</button>
+        </section>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.5.1/dist/confetti.browser.min.js"></script>
+    
+    <script>
+let musicStarted = false;
+
+function playMusic() {
+    if (!musicStarted) {
+        const music = document.getElementById("bgMusic");
+        music.volume = 0.7;
+        music.play().catch(()=>{});
+        musicStarted = true;
+    }
+}
+
+        let currentPage = 0;
+        const totalPages = 8; // Including index 0 to 7
+
+        function nextPage() {
+            const currentSection = document.getElementById(`page-${currentPage}`);
+            currentSection.classList.remove('active');
+            
+            currentPage++;
+	   playMusic();
+
+            
+            if (currentPage < totalPages) {
+                const nextSection = document.getElementById(`page-${currentPage}`);
+                nextSection.classList.add('active');
+                
+                // Special effects for certain pages
+                if (currentPage === 1 || currentPage === 7) {
+                    triggerConfetti();
+                }
+                if (currentPage === 6) {
+                    triggerFirework();
+                }
+            }
+        }
+
+        // Particle Heart Generator
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.classList.add('heart');
+            heart.innerHTML = '❤️';
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.animationDuration = Math.random() * 2 + 3 + 's';
+            heart.style.fontSize = Math.random() * 10 + 15 + 'px';
+            document.body.appendChild(heart);
+            
+            setTimeout(() => {
+                heart.remove();
+            }, 5000);
+        }
+
+        setInterval(createHeart, 400);
+
+        // Confetti Effect
+        function triggerConfetti() {
+            confetti({
+                particleCount: 150,
+                spread: 70,
+                origin: { y: 0.6 },
+                colors: ['#ffb7c5', '#ff4d6d', '#ffffff']
+            });
+        }
+
+        // Firework Effect (using confetti library)
+        function triggerFirework() {
+            var duration = 3 * 1000;
+            var animationEnd = Date.now() + duration;
+            var defaults = { startVelocity: 30, spread: 360, ticks: 60, zIndex: 0 };
+
+            function randomInRange(min, max) {
+              return Math.random() * (max - min) + min;
+            }
+
+            var interval = setInterval(function() {
+              var timeLeft = animationEnd - Date.now();
+
+              if (timeLeft <= 0) {
+                return clearInterval(interval);
+              }
+
+              var particleCount = 50 * (timeLeft / duration);
+              confetti(Object.assign({}, defaults, { particleCount, origin: { x: randomInRange(0.1, 0.3), y: Math.random() - 0.2 } }));
+              confetti(Object.assign({}, defaults, { particleCount, origin: { x: randomInRange(0.7, 0.9), y: Math.random() - 0.2 } }));
+            }, 250);
+        }
+
+        // Handle Console log for the developer girlfriend
+        console.log("%c Hey Beautiful! ", "background: #ff4d6d; color: #fff; font-size: 20px; padding: 10px; border-radius: 5px;");
+        console.log("%c I hope you like this little surprise. You are the best developer I know! ❤️ ", "color: #ff4d6d; font-size: 14px;");
+    </script>
+</body>
+</html>
